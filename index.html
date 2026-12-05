@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Bike — Online Catalog &amp; Reservation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; }
+    .price { font-weight: 700; color: #0284c7; margin: 0.5rem 0; }
+    button { background: #0284c7; color: #fff; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0369a1; }
+    form { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; display: grid; gap: 1rem; }
+    input, select { padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; box-sizing: border-box; }
+    #confirmation { display: none; padding: 1rem; background: #dcfce7; color: #166534; border-radius: 6px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Top Bike</strong>
+    <span>510 Systems Analysis Prototype</span>
+  </header>
+
+  <main>
+    <h2>Available Bikes</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Trailblazer MTB</h3>
+        <p>Full-suspension mountain bike for rough terrain.</p>
+        <div class="price">$45 / day</div>
+        <button onclick="selectBike('Trailblazer MTB')">Select Bike</button>
+      </div>
+      <div class="card">
+        <h3>City Cruiser</h3>
+        <p>Lightweight commuter frame with step-through design.</p>
+        <div class="price">$30 / day</div>
+        <button onclick="selectBike('City Cruiser')">Select Bike</button>
+      </div>
+      <div class="card">
+        <h3>Aero Road Pro</h3>
+        <p>Carbon-frame road bike built for speed and distance.</p>
+        <div class="price">$60 / day</div>
+        <button onclick="selectBike('Aero Road Pro')">Select Bike</button>
+      </div>
+    </div>
+
+    <h2>Reserve or Order</h2>
+    <form id="bookingForm">
+      <label>Customer Name <input type="text" id="custName" required placeholder="Alex Rivera" /></label>
+      <label>Selected Bike
+        <select id="bikeSelect">
+          <option value="Trailblazer MTB">Trailblazer MTB</option>
+          <option value="City Cruiser">City Cruiser</option>
+          <option value="Aero Road Pro">Aero Road Pro</option>
+        </select>
+      </label>
+      <label>Pickup Date <input type="date" id="pickupDate" required /></label>
+      <button type="submit">Submit Request</button>
+    </form>
+    <div id="confirmation"></div>
+  </main>
+
+  <script>
+    function selectBike(name) {
+      document.getElementById('bikeSelect').value = name;
+      document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
+    }
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const bike = document.getElementById('bikeSelect').value;
+      const date = document.getElementById('pickupDate').value;
+      const box = document.getElementById('confirmation');
+      box.textContent = `Mock Order Confirmed: ${name} reserved ${bike} for ${date}. (Ref #TB-${Math.floor(1000 + Math.random() * 9000)})`;
+      box.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
